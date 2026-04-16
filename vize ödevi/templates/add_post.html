@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-5">
+            <h2 class="text-dark-bold text-center mb-4">Yeni İçerik Ekle</h2>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Başlık</label>
+                    <input type="text" name="title" class="form-control bg-light" placeholder="Haberin çarpıcı başlığı" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Kategori</label>
+                    <select name="category" class="form-select bg-light">
+                        <option value="Donanım">Donanım</option>
+                        <option value="Yazılım">Yazılım</option>
+                        <option value="Yapay Zeka">Yapay Zeka</option>
+                        <option value="Mobil">Mobil</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Görsel URL</label>
+                    <input type="text" name="img_url" class="form-control bg-light" placeholder="https://...">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Kısa Özet</label>
+                    <input type="text" name="summary" class="form-control bg-light" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tüm İçerik</label>
+                    <textarea name="content" class="form-control bg-light" rows="6" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-3 shadow">HABERİ YAYINLAma</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

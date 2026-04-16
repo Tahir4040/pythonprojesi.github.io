@@ -1,0 +1,82 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card border-0 shadow-sm sticky-top" style="top: 100px; border-radius: 15px;">
+            <div class="card-body">
+                <h5 class="text-dark-bold mb-3"><i class="text-primary bi bi-list-ul"></i> Kategoriler</h5>
+                <div class="list-group list-group-flush">
+                    <a href="/" class="list-group-item list-group-item-action border-0 rounded-3 mb-1">
+                        <span class="text-primary">#</span> Hepsi
+                    </a>
+                    {% for cat in stats.categories %}
+                    <a href="/?search={{ cat }}" class="list-group-item list-group-item-action border-0 rounded-3 mb-1">
+                        <span class="text-primary">#</span> {{ cat }}
+                    </a>
+                    {% endfor %}
+                </div>
+                
+                <hr>
+                
+                <div class="p-2 bg-light rounded-3 mt-3">
+                    <small class="text-muted d-block">Sistem Durumu</small>
+                    <strong class="text-primary">{{ stats.count }} Toplam Haber</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <div class="mb-4">
+            <form action="/" method="GET" class="d-flex shadow-sm rounded-pill overflow-hidden bg-white">
+                <input type="text" name="search" class="form-control border-0 py-3 ps-4" placeholder="Teknoloji haberlerinde ara...">
+                <button class="btn btn-primary px-5 rounded-pill m-1">ARA</button>
+            </form>
+        </div>
+
+        {% for post in posts %}
+        <div class="card mb-4 border-0 overflow-hidden shadow-sm">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="{{ post.img_url }}" class="img-fluid h-100 w-100" style="object-fit: cover; min-height: 200px;" alt="tech">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-soft-primary text-primary px-3 py-2" style="background-color: #e3f2fd;">{{ post.category }}</span>
+                            <small class="text-muted">{{ post.date_posted.strftime('%d %B %Y') }}</small>
+                        </div>
+                        <h3 class="card-title text-dark-bold">{{ post.title }}</h3>
+                        <p class="card-text text-secondary mb-3">{{ post.summary }}</p>
+                        <button class="btn btn-outline-primary btn-sm px-4 rounded-pill" data-bs-toggle="modal" data-bs-target="#modal{{ post.id }}">
+                            Detaylı İncele &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modal{{ post.id }}" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                    <div class="modal-header border-0 px-4 pt-4">
+                        <h4 class="modal-title text-dark-bold">{{ post.title }}</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <img src="{{ post.img_url }}" class="img-fluid rounded-4 mb-4 w-100" style="max-height: 400px; object-fit: cover;">
+                        <div class="mb-3">
+                            <span class="badge bg-primary px-3 py-2">{{ post.category }}</span>
+                        </div>
+                        <div style="line-height: 1.8; font-size: 1.1rem; color: #444;">
+                            {{ post.content }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
